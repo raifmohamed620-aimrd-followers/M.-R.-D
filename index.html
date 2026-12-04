@@ -1036,6 +1036,32 @@ $("tabS").onclick=showServices;$("tabO").onclick=showOrders;$("tabP").onclick=fu
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSheet();$("auth").style.display="none"}});
 startAuth();
 </script>
+<script>
+/* أسعار M.R.D — بتتقرا من prices.json عشان تتعدل من لوحة التحكم من غير ما نلمس شكل الموقع */
+(function(){
+  function apply(data){
+    if(!data||!data.platforms||typeof data.platforms!=='object')return;
+    var src=data.platforms, keys=Object.keys(src);
+    if(!keys.length)return;
+    try{
+      Object.keys(PLATFORMS).forEach(function(k){delete PLATFORMS[k];});
+      keys.forEach(function(k){ if(Object.prototype.toString.call(src[k])==='[object Array]'&&src[k].length){ PLATFORMS[k]=src[k]; } });
+      names=Object.keys(PLATFORMS);
+      if(names.indexOf(curP)<0) curP=names[0];
+    }catch(e){return;}
+    try{
+      var t=document.getElementById('tabS');
+      if(t&&t.getAttribute('aria-current')==='page'){ showServices(); }
+    }catch(e){}
+  }
+  try{
+    fetch('prices.json?v='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(apply)
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
 <script src="push/push.js" defer></script>
 </body>
-</html>
+  </html>
