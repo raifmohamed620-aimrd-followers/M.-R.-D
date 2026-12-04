@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raifmohamed620-aimrd-followers.github.io/M.-R.-D/sitemap.xml
